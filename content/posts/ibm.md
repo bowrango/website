@@ -5,19 +5,25 @@ draft = false
 weight = 3
 +++
 
-I previously lead development of the MATLAB Quantum Computing Library. It supports building, simulating, and running gate-based quantum algorithms. It's very easy to run on IBM Quantum hardware
+I previously led development of the MATLAB Quantum Computing Library. People are surprised to hear MATLAB does quantum. I started in late 2021 and drove the initial R2023a release, enabling support for simulating and running gate-based quantum circuits. Here is an example stabilizer code:
 ```MATLAB
-c = quantumCircuit(hGate(1));
+gates = [hGate(1)
+         cxGate(1,2)
+         cxGate(2,3)];
+c = quantumCircuit(gates);
+
+o = observable(["XXX" "ZZI" "IZZ"], [1 1 1]);
+ev = observe(c, o)
+
 d = quantum.backend.QuantumDeviceIBM('ibm_fez');
-job = run(c, d);
+job = run(c, d, Observable=o);
+wait(job)
+ev = fetchOutput(job)
 ```
-The quantum circuit is [compiled](https://arxiv.org/pdf/2308.07581) to [OpenQASM](https://arxiv.org/abs/2104.14722) and sent for execution. You can enable options like batch processing, or measurement error mitigation. There are more gates and features too, and additional gate-based devices available on AWS are also supported.
 
-IBM hosts an annual quantum conference, and this posts reflects on my experience attending.
+The `observe` function computes expectations on CPU/GPU and `run` [compiles](https://arxiv.org/pdf/2308.07581) to [OpenQASM](https://arxiv.org/abs/2104.14722) for IBM/AWS hardware. I met with their quantum dev teams regularly and did several industry projects exploring quantum ML/RL.
 
-### 2022
-
-This was my first year attending. I met with Jay Gambetta and some others after the main presentation. They wanted us on stage next year to highlight the MATLAB integration with their Qiskit Runtime cloud service. During this time, the library wasn't released (it shipped with R2023a) and I was developing infrastructure to support hardware-agnostic code generation. I should've taken more pictures.
+Prior to release, I met with Jay Gambetta at the 2022 IBM Quantum Summit conference. They wanted us on stage next year to highlight integration with their Qiskit Runtime service. Good food and drink. I should've taken more pictures.
 
 ![](/ibm2022a.png)
 
@@ -27,7 +33,7 @@ This year was hosted at The Shed in Hudson Yards, NYC. The presentations were mo
 
 ![](/ibm2023a.png)
 
-On the second day, I gave a talk demonstrating the MATLAB Quantum Computing Library and was featured on their website
+On the second day, I gave a talk demonstrating the MATLAB Quantum Computing Library and was featured on their website.
 
 ![](/ibm-speakers-me.png)
 
