@@ -5,41 +5,32 @@ draft = false
 weight = 3
 +++
 
-I previously led development of the MATLAB Quantum Computing Library. People are surprised to hear MATLAB does quantum. I started in late 2021 and drove the initial R2023a release, enabling support for simulating and running gate-based quantum circuits. Here is an example stabilizer code:
+I previously led development of the MATLAB Quantum Computing Library. People are surprised to hear MATLAB does quantum. I started in late 2021 and drove the initial R2023a release, enabling support for simulating and running gate-based quantum circuits. I met with the IBM/AWS teams regularly and did several industry projects exploring quantum for machine learning and optimization. Here is an example stabilizer code written in MATLAB:
 ```MATLAB
+% prepare logical qubit using repetition code
 gates = [hGate(1)
          cxGate(1,2)
          cxGate(2,3)];
 c = quantumCircuit(gates);
-
-o = observable(["XXX" "ZZI" "IZZ"], [1 1 1]);
-ev = observe(c, o)
-
+% stabilizer
+s = observable(["ZZI" "IZZ"], [1 1]);
+% measure
+ev = observe(c, s)
 d = quantum.backend.QuantumDeviceIBM('ibm_fez');
-job = run(c, d, Observable=o);
-wait(job)
+job = run(c, d, Observable=s);
 ev = fetchOutput(job)
 ```
 
-The `observe` function computes expectations on CPU/GPU and `run` [compiles](https://arxiv.org/pdf/2308.07581) to [OpenQASM](https://arxiv.org/abs/2104.14722) for IBM/AWS hardware. I met with their quantum dev teams regularly and did several industry projects exploring quantum ML/RL.
+The `observe` function computes expectations on CPU/GPU and `run` [compiles](https://arxiv.org/pdf/2308.07581) to [quantum assembly](https://arxiv.org/abs/2104.14722) for hardware execution.
+The `quantumCircuit` also supports symbolic parameters which use codegen pragmas for efficient server-side batch processing. This makes "variational" algorithms easy to program and treats quantum circuits like neural networks.
 
-Prior to release, I met with Jay Gambetta at the 2022 IBM Quantum Summit conference. They wanted us on stage next year to highlight integration with their Qiskit Runtime service. Good food and drink. I should've taken more pictures.
-
-![](/ibm2022a.png)
-
-### 2023
-
-This year was hosted at The Shed in Hudson Yards, NYC. The presentations were mostly marketing with some graduate research that felt too technical for a larger audience. On the first day, they showcased MATLAB along with other quantum SDKs and tools. I worked on integrating QASMTrans into MATLAB to optimize the quantum circuits it sends to hardware.
-
-![](/ibm2023a.png)
-
-On the second day, I gave a talk demonstrating the MATLAB Quantum Computing Library and was featured on their website.
+Prior to release, I met with Jay Gambetta at the 2022 IBM Quantum Summit conference. Good food and drink. They wanted us on stage next year to highlight integration with the Qiskit Runtime service. 
+I gave a featured talk during the 2023 Summit.
 
 ![](/ibm-speakers-me.png)
+![](/ibm2023a.png)
 
-### 2024
-
-This year was dubbed the Quantum Developer Conference because it was just for industry partners. The previous years had more marketing aspects. It took place at IBM Research in Yorktown Heights, NY. One key highlight was refactoring their entire runtime scheduler from Python to Rust, which was the main performance update for Qiskit 1.0. There were also plans to support more advanced features of OpenQASM 3.0. I also got a tour of their fabrication facility but no photos were allowed. The following two images are from IBM Research, where the most recent System Two was out for display.
+The 2024 Summit was hosted at IBM Research for an in-depth look at the hardware. It’s very exciting to see how QPUs will be used in hetergeneous compute.
 
 ![](/ibm2024a.png)
 ![](/ibm2024b.png)

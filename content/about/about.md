@@ -6,7 +6,7 @@ draft = false
 
 About:
 - Grew up in NH and now live in Cambridge, MA
-- Recently joined [Quantum Machines](https://www.quantum-machines.co) to work on quantum control software, previously built the [MATLAB quantum library](https://www.mathworks.com/help/matlab/quantum-computing.html)
+- Recently joined [Quantum Machines](https://www.quantum-machines.co) to work on quantum control software; Previously built the [MATLAB quantum library](https://www.mathworks.com/help/matlab/quantum-computing.html)
 - Study electrical/computer engineering at Purdue, researching hardware/software for unconventional computing (e.g., [arXiv](https://arxiv.org/abs/2512.23720))
 - Passionate about physics, computers, financial markets, biology, and people
 - Physically active
