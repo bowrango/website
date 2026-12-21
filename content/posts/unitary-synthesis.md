@@ -1,13 +1,15 @@
 +++
-title = 'Fewer CX gates for exact unitary synthesis via single-qubit pivots'
+title = 'Towards optimal unitary synthesis'
 date = 2024-09-12T00:15:22-04:00
 draft = false
 weight = 4
 +++
 
-This is my attempt to decompose an arbitrary N-qubit unitary using the minimum number of CX gates. It's been my puzzle since I wrote [unitaryGate](https://www.mathworks.com/help/matlab/ref/unitarygate.html), which implements the best known method that uses twice the lower bound. This work explores my thoughts on improving the algorithm. To my knowledge there is no general algorithm for arbitrary matrices using the minimum number of CX gates. I do wonder if a closed-form algebraic decomposition is possible.
+Update (Oct 2026): I improved the best-known method! See the [preprint on Github](https://github.com/bowrango/lean-unitary/blob/main/submission/bowring-unitary-decomposition.pdf). This was independent work done at a Harvard Mathematics workshop. The arXiv draft is currently on hold. This blog covers some older thoughts on improving the algorithm.
 
-Update (Oct 2026): I finally made progress! See the [preprint on Github](https://github.com/bowrango/lean-unitary/blob/main/submission/bowring-unitary-decomposition.pdf).
+The unitary synthesis problem takes a unitary matrix (quantum gate) and decomposes into a sequence (quantum circuit) of smaller unitary matrices. This is useful for implementing any mathematical quantum gate on a quantum computer. There is a well-known lower bound for the minimum number of CX gates required but a general algorithm is unknown. I do wonder if a closed-form algebraic decomposition is possible. That's my goal.
+
+It's been my puzzle since I wrote [unitaryGate](https://www.mathworks.com/help/matlab/ref/unitarygate.html), which implements the best-known method, using twice the lower bound.
 
 Quantum circuits are executed using the primitive operations of the quantum computer. The matrices of this primitive set form a basis of the unitary group $U(2^N)$. Any 1 qubit rotation, a unitary matrix in U(2), can be decomposed into 3 rotations like Euler rotations. The figure below shows the smallest circuit for any 2-qubit unitary in the basis {CX,RY,RZ}. The circuit uses 3 2-qubit CX gates and 15 1-qubit rotation gates.
 

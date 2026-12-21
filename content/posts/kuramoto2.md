@@ -1,5 +1,5 @@
 +++
-title = 'Towards optimal annealing of oscillator networks'
+title = 'Geometric landscape annealing of oscillator-based Ising machines'
 date = 2026-09-23T19:30:41-04:00
 draft = false
 weight = 5
